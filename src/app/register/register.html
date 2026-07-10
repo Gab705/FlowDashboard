@@ -1,0 +1,122 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-header">
+      <div class="logo">
+        <div class="logo-circle">
+          <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9v4c0 3.87 3.13 7 7 7s7-3.13 7-7V9c0-3.87-3.13-7-7-7z" fill="currentColor"/>
+            <path d="M8 12h8M12 8v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <h1>Créer un compte</h1>
+      <p>Inscrivez-vous pour commencer</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm" class="register-form">
+      
+      <!-- Champ Nom complet -->
+      <div class="input-group">
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <input 
+          type="text"
+          placeholder="Nom complet"
+          class="form-input"
+          [(ngModel)]="userData.name"
+          name="name"
+          required
+        >
+      </div>
+
+      <!-- Champ Email -->
+      <div class="input-group">
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <input 
+          type="email"
+          placeholder="Email"
+          class="form-input"
+          [(ngModel)]="userData.email"
+          name="email"
+          required
+        >
+      </div>
+
+      <!-- Champ Rôle (admin par défaut, masqué ou désactivé) -->
+      <div class="input-group">
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <select 
+          class="form-input"
+          [(ngModel)]="userData.role"
+          name="role"
+          required
+        >
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <!-- Champ Mot de passe -->
+      <div class="input-group">
+        <div class="input-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <input 
+          [type]="showpassword ? 'text' : 'password'"
+          placeholder="Mot de passe"
+          class="form-input"
+          [(ngModel)]="userData.password"
+          name="password"
+          required
+          minlength="6"
+        >
+        <button type="button" class="password-toggle" (click)="togglePassword()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+
+
+      <button type="submit" class="register-button" [disabled]="isLoading">
+        <span *ngIf="!isLoading">S'inscrire</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+        <svg *ngIf="!isLoading" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <!-- Message de succès -->
+      <div *ngIf="successMessage" class="success-message">
+        <span class="success-icon">✅</span>
+        {{ successMessage }}
+      </div>
+
+      <!-- Message d'erreur -->
+      <div *ngIf="erroMessage" class="error-message">
+        <span class="error-icon">⚠️</span>
+        {{ erroMessage }}
+      </div>
+    </form>
+
+    <div class="login-prompt">
+      <p>Déjà un compte ? <a routerLink="/">Se connecter</a></p>
+    </div>
+  </div>
+</div>
