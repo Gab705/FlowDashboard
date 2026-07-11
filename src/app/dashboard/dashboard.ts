@@ -2,53 +2,73 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+
 import { DashboardService } from '../dashboard-service';
-import { Adminconnecte } from '../adminconnecte'
+import { Adminconnecte } from '../adminconnecte';
+
+import { SidebarComponent } from './components/sidebar/sidebar';
+import { TopBarComponent } from './components/top-bar/top-bar';
+import { StatsComponent } from './components/stats/stats';
+import { AddAgentComponent } from './components/add-agent/add-agent';
+import { DepotComponent } from './components/depot/depot';
+import { RetraitComponent } from './components/retrait/retrait';
+import { TransactionsComponent } from './components/transactions/transactions';
+import { UsersComponent } from './components/users/users';
+import { AlertesComponent } from './components/alertes/alertes';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    SidebarComponent,
+    TopBarComponent,
+    StatsComponent,
+    AddAgentComponent,
+    DepotComponent,
+    RetraitComponent,
+    TransactionsComponent,
+    UsersComponent,
+    AlertesComponent
+  ],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
-export class Dashboard implements OnInit{
+export class Dashboard implements OnInit {
   activeSection: string = 'stats';
   users: any[] = [];
   isLoadingUsers: boolean = false;
-
   userTransactions: any[] = [];
   selectedUser: any = null;
   showUserTransactions: boolean = false;
   isLoadingUserTx: boolean = false;
-
-
   transactions: any[] = [];
 
   retrait = {
-  sender: '',
-  receiver: '',
-  montant: '',
-  type_transaction: 'retrait'
-};
+    sender: '',
+    receiver: '',
+    montant: '',
+    type_transaction: 'retrait'
+  };
 
   depot = {
-  sender: '',
-  receiver: '',
-  montant: '',
-  type_transaction: 'depot'
-};
+    sender: '',
+    receiver: '',
+    montant: '',
+    type_transaction: 'depot'
+  };
 
   stats = {
-        total_depot: 0,
-        total_retrait: 0,        
-        total_tranfert: 0,
-        total_commission: 0,
-        nbr_transaction: 0,
-        nbr_utulisateur: 0,
-        nbr_admin: 0,
-        nbr_agent: 0,
-        nbr_alerte : 0
+    total_depot: 0,
+    total_retrait: 0,
+    total_tranfert: 0,
+    total_commission: 0,
+    nbr_transaction: 0,
+    nbr_utulisateur: 0,
+    nbr_admin: 0,
+    nbr_agent: 0,
+    nbr_alerte: 0
   };
 
   adminInfo = {
@@ -69,7 +89,7 @@ export class Dashboard implements OnInit{
     this.loadStats();
     this.loadAdminInfo();
     this.loadTransactions();
-    this.loadUsers(); // Charger la liste des utilisateurs
+    this.loadUsers();
   }
 
   loadAdminInfo(): void {
@@ -78,18 +98,14 @@ export class Dashboard implements OnInit{
     this.adminconnecte.getAdmin().subscribe({
       next: (response) => {
         console.log('Réponse complète:', response);
-
         const data = response.data;
-
         this.adminInfo = {
           name: data.name
         };
-
         console.log('Admin info après traitement:', this.adminInfo);
       },
       error: (error) => {
         console.error('Erreur: ', error);
-
         if (error.status === 401) {
           this.errorMessage = 'Non authentifié. Veuillez vous reconnecter.';
           setTimeout(() => {
@@ -109,17 +125,16 @@ export class Dashboard implements OnInit{
     this.dashboardService.getStats().subscribe({
       next: (response) => {
         console.log('Réponse complète:', response);
-        
         const data = response.data;
-        
+
         const cleanNumber = (value: string | number): number => {
           if (typeof value === 'number') return value;
           return parseFloat(value.replace('FCFA', '').replace(/\s/g, '')) || 0;
         };
-        
+
         this.stats = {
           total_depot: cleanNumber(data.total_depot),
-          total_retrait: cleanNumber(data.totalt_retrait),  
+          total_retrait: cleanNumber(data.totalt_retrait),
           total_tranfert: cleanNumber(data.total_tranfert),
           total_commission: cleanNumber(data.total_commission),
           nbr_transaction: data.nbr_transaction || 0,
@@ -134,7 +149,6 @@ export class Dashboard implements OnInit{
       },
       error: (error) => {
         console.error('Erreur: ', error);
-
         if (error.status === 401) {
           this.errorMessage = 'Non authentifié. Veuillez vous reconnecter.';
           setTimeout(() => {
@@ -143,7 +157,6 @@ export class Dashboard implements OnInit{
         } else {
           this.errorMessage = error.error?.message || 'Erreur de chargement des statistiques';
         }
-
         this.isLoading = false;
       }
     });
@@ -168,79 +181,65 @@ export class Dashboard implements OnInit{
   }
 
   makeDepot() {
-  this.dashboardService.makeTransaction(this.depot).subscribe({
-    next: (res) => {
-      console.log(res);
-
-      alert(res.message);
-
-      // reset form
-      this.depot = {
-        sender: '',
-        receiver: '',
-        montant: '',
-        type_transaction: 'depot'
-      };
-
-      // refresh stats
-      this.loadStats();
-    },
-
-    error: (err) => {
-      console.log(err);
-      alert(err.error.message || "Erreur transaction");
-    }
-  });
-}
-loadTransactions() {
-
-  this.dashboardService.getTransactions().subscribe({
-    next: (res) => {
-      console.log("Transactions:", res);
-
-      this.transactions = res.data;
-    },
-
-    error: (err) => {
-      console.log("Erreur chargement transactions", err);
-
-      if (err.status === 401) {
-        this.errorMessage = "Non authentifié";
-        this.logout();
+    this.dashboardService.makeTransaction(this.depot).subscribe({
+      next: (res) => {
+        console.log(res);
+        alert(res.message);
+        this.depot = {
+          sender: '',
+          receiver: '',
+          montant: '',
+          type_transaction: 'depot'
+        };
+        this.loadStats();
+      },
+      error: (err) => {
+        console.log(err);
+        alert(err.error.message || "Erreur transaction");
       }
-    }
-  });
-}
-makeRetrait() {
+    });
+  }
 
-  this.dashboardService.makeTransaction(this.retrait).subscribe({
-    next: (res) => {
+  loadTransactions() {
+    this.dashboardService.getTransactions().subscribe({
+      next: (res) => {
+        console.log("Transactions:", res);
+        this.transactions = res.data;
+      },
+      error: (err) => {
+        console.log("Erreur chargement transactions", err);
+        if (err.status === 401) {
+          this.errorMessage = "Non authentifié";
+          this.logout();
+        }
+      }
+    });
+  }
 
-      console.log(res);
-      alert(res.message);
+  makeRetrait() {
+    this.dashboardService.makeTransaction(this.retrait).subscribe({
+      next: (res) => {
+        console.log(res);
+        alert(res.message);
+        this.retrait = {
+          sender: '',
+          receiver: '',
+          montant: '',
+          type_transaction: 'retrait'
+        };
+        this.loadStats();
+      },
+      error: (err) => {
+        console.log(err);
+        alert(err.error.message || "Erreur retrait");
+      }
+    });
+  }
 
-      this.retrait = {
-        sender: '',
-        receiver: '',
-        montant: '',
-        type_transaction: 'retrait'
-      };
-
-      this.loadStats();
-    },
-
-    error: (err) => {
-      console.log(err);
-      alert(err.error.message || "Erreur retrait");
-    }
-  });
-
-}
-
-loadUsers() {
+  loadUsers() {
     this.isLoadingUsers = true;
     this.errorMessage = '';
-    
+
     this.dashboardService.getUsers().subscribe({
       next: (res) => {
         console.log("Liste des utilisateurs:", res);
@@ -260,16 +259,15 @@ loadUsers() {
     });
   }
 
-  // Route 2: Charger les transactions d'un utilisateur spécifique
   loadUserTransactions(user: any) {
     this.selectedUser = user;
     this.showUserTransactions = true;
     this.isLoadingUserTx = true;
     this.userTransactions = [];
     this.errorMessage = '';
-    
+
     console.log(`Chargement des transactions pour: ${user.pseudo} (hashid: ${user.id})`);
-    
+
     this.dashboardService.getTransactionsByUser(user.id).subscribe({
       next: (res) => {
         console.log(`Transactions de ${user.pseudo}:`, res);
@@ -289,7 +287,6 @@ loadUsers() {
     });
   }
 
-  // Fermer la vue des transactions d'un utilisateur
   closeUserTransactions() {
     this.showUserTransactions = false;
     this.userTransactions = [];
@@ -297,11 +294,9 @@ loadUsers() {
     this.errorMessage = '';
   }
 
-  // Formater le solde
   formatSolde(solde: any): string {
     if (solde === undefined || solde === null) return '0 FCFA';
     const number = typeof solde === 'string' ? parseFloat(solde) : solde;
     return number.toLocaleString('fr-FR') + ' FCFA';
   }
-
 }

@@ -1,0 +1,122 @@
+<div class="add-agent-container">
+  <div class="form-card-modern">
+    <div class="form-card-header">
+      <h2>Ajouter un nouvel agent</h2>
+      <p>Remplissez les informations ci-dessous pour créer un compte agent</p>
+    </div>
+    
+    <form (ngSubmit)="onSubmit()" class="form-modern">
+      <!-- Ligne 1: Nom complet + Email -->
+      <div class="form-row">
+        <div class="form-group-modern">
+          <label for="agentName">Nom complet</label>
+          <input
+            id="agentName"
+            type="text"
+            placeholder="Entrez le nom complet"
+            class="form-input-modern"
+            [(ngModel)]="agentData.name"
+            name="name"
+            required>
+        </div>
+        <div class="form-group-modern">
+          <label for="agentEmail">Email</label>
+          <input
+            id="agentEmail"
+            type="email"
+            placeholder="agent@email.com"
+            class="form-input-modern"
+            [(ngModel)]="agentData.email"
+            name="email"
+            required>
+        </div>
+      </div>
+
+      <!-- Ligne 2: Téléphone + Mot de passe -->
+      <div class="form-row">
+        <div class="form-group-modern">
+          <label for="agentPhone">Téléphone</label>
+          <input
+            id="agentPhone"
+            type="tel"
+            placeholder="+225 01 23 45 67"
+            class="form-input-modern"
+            [(ngModel)]="agentData.phone"
+            name="phone"
+            required>
+        </div>
+        <div class="form-group-modern">
+          <label for="agentPassword">Mot de passe</label>
+          <input
+            id="agentPassword"
+            type="password"
+            placeholder="••••••••"
+            class="form-input-modern"
+            [(ngModel)]="agentData.password"
+            name="password"
+            required
+            minlength="6">
+        </div>
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit" class="btn-primary-modern">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14"/>
+          <path d="M5 12h14"/>
+        </svg>
+        Créer l'agent
+      </button>
+    </form>
+  </div>
+
+  <!-- Tableau des agents existants -->
+  <div class="table-card-modern">
+    <div class="table-header-modern">
+      <h3>Agents existants</h3>
+      <div class="table-actions">
+        <button class="btn-outline-modern">Exporter</button>
+        <button class="btn-outline-modern">Filtrer</button>
+      </div>
+    </div>
+    <div class="table-responsive-modern">
+      <table class="data-table-modern">
+        <thead>
+          <tr>
+            <th>Agent</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let agent of agents">
+            <td><span class="agent-name">{{ agent.name }}</span></td>
+            <td>{{ agent.email }}</td>
+            <td>{{ agent.phone }}</td>
+            <td>
+              <span class="status-badge" [class.active]="agent.status === 'Actif'" [class.inactive]="agent.status === 'Inactif'">
+                {{ agent.status }}
+              </span>
+            </td>
+            <td>
+              <button class="icon-btn" title="Modifier">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </button>
+              <button class="icon-btn danger" title="Supprimer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18"/>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,175 @@
+<div class="stats-container">
+  <!-- Quick Stats -->
+  <div class="quick-stats">
+    <div class="quick-stat-card">
+      <div class="quick-stat-icon gradient-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1v22"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
+      <div class="quick-stat-content">
+        <span class="quick-stat-label">Revenus totaux</span>
+        <span class="quick-stat-value">{{ stats.total_depot || 0 }} FCFA</span>
+        <span class="quick-stat-change positive">↑ 12.5%</span>
+      </div>
+    </div>
+
+    <div class="quick-stat-card">
+      <div class="quick-stat-icon gradient-green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2"/>
+          <circle cx="12" cy="16" r="5"/>
+          <path d="M12 11v5"/>
+          <path d="M9 16l3-3 3 3"/>
+        </svg>
+      </div>
+      <div class="quick-stat-content">
+        <span class="quick-stat-label">Transactions</span>
+        <span class="quick-stat-value">{{ stats.nbr_transaction || 0 }}</span>
+        <span class="quick-stat-change positive">↑ 8.2%</span>
+      </div>
+    </div>
+
+    <div class="quick-stat-card">
+      <div class="quick-stat-icon gradient-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div class="quick-stat-content">
+        <span class="quick-stat-label">Utilisateurs</span>
+        <span class="quick-stat-value">{{ stats.nbr_utulisateur || 0 }}</span>
+        <span class="quick-stat-change positive">↑ 23%</span>
+      </div>
+    </div>
+
+    <div class="quick-stat-card">
+      <div class="quick-stat-icon gradient-orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div class="quick-stat-content">
+        <span class="quick-stat-label">Agents actifs</span>
+        <span class="quick-stat-value">{{ stats.nbr_agent || 0 }}</span>
+        <span class="quick-stat-change positive">↑ 5%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid-modern">
+    <div class="stat-card-modern">
+      <div class="stat-card-header">
+        <span class="stat-card-icon blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1v22"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </span>
+        <span class="stat-card-title">Total Dépôts</span>
+      </div>
+      <p class="stat-card-value">{{ stats.total_depot }} FCFA</p>
+      <div class="stat-card-footer">
+        <span class="stat-trend positive">+12.5%</span>
+        <span>vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="stat-card-modern">
+      <div class="stat-card-header">
+        <span class="stat-card-icon orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1v22"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            <path d="M6 5L3 8M6 5L3 2"/>
+          </svg>
+        </span>
+        <span class="stat-card-title">Total Retraits</span>
+      </div>
+      <p class="stat-card-value">{{ stats.total_retrait }} FCFA</p>
+      <div class="stat-card-footer">
+        <span class="stat-trend negative">-3.2%</span>
+        <span>vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="stat-card-modern">
+      <div class="stat-card-header">
+        <span class="stat-card-icon teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 4L21 7L18 10"/>
+            <path d="M6 20L3 17L6 14"/>
+            <path d="M3 7L21 7"/>
+            <path d="M21 17L3 17"/>
+            <path d="M21 7V17"/>
+            <path d="M3 7V17"/>
+          </svg>
+        </span>
+        <span class="stat-card-title">Total Transferts</span>
+      </div>
+      <p class="stat-card-value">{{ stats.total_tranfert }} FCFA</p>
+      <div class="stat-card-footer">
+        <span class="stat-trend positive">+18.7%</span>
+        <span>vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="stat-card-modern">
+      <div class="stat-card-header">
+        <span class="stat-card-icon indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span class="stat-card-title">Total Commission</span>
+      </div>
+      <p class="stat-card-value">{{ stats.total_commission }} FCFA</p>
+      <div class="stat-card-footer">
+        <span class="stat-trend positive">+7.3%</span>
+        <span>vs mois dernier</span>
+      </div>
+    </div>
+
+    <div class="stat-card-modern">
+      <div class="stat-card-header">
+        <span class="stat-card-icon blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span class="stat-card-title">Administrateurs</span>
+      </div>
+      <p class="stat-card-value">{{ stats.nbr_admin }}</p>
+      <div class="stat-card-footer">
+        <span class="stat-trend neutral">—</span>
+        <span>équipe actuelle</span>
+      </div>
+    </div>
+
+    <div class="stat-card-modern">
+      <div class="stat-card-header">
+        <span class="stat-card-icon red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </span>
+        <span class="stat-card-title">Alertes</span>
+      </div>
+      <p class="stat-card-value">{{ stats.nbr_alerte }}</p>
+      <div class="stat-card-footer">
+        <span class="stat-trend negative">↑ 3</span>
+        <span>nouvelles</span>
+      </div>
+    </div>
+  </div>
+</div>

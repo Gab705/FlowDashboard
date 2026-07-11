@@ -1,0 +1,47 @@
+<div class="transactions-container">
+  <div class="table-card-modern">
+    <div class="table-header-modern">
+      <h3>Historique des transactions</h3>
+      <div class="table-actions">
+        <button class="btn-outline-modern">Exporter</button>
+        <div class="filter-group">
+          <button class="filter-chip active">Toutes</button>
+          <button class="filter-chip">Dépôts</button>
+          <button class="filter-chip">Retraits</button>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive-modern">
+      <table class="data-table-modern">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Client</th>
+            <th>Montant</th>
+            <th>Date</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of transactions; let i = index">
+            <td><span class="transaction-id">#{{ t.id }}</span></td>
+            <td>
+              <span class="type-badge" [class.depot]="t.type_transaction === 'depot'" [class.retrait]="t.type_transaction === 'retrait'">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 1v14"/>
+                  <path d="M12 4H6.5a2.5 2.5 0 0 0 0 5h3a2.5 2.5 0 0 1 0 5H4"/>
+                </svg>
+                {{ t.type_transaction === 'depot' ? 'Dépôt' : 'Retrait' }}
+              </span>
+            </td>
+            <td>{{ t.sender }}</td>
+            <td class="montant">{{ t.montant | number }} FCFA</td>
+            <td>{{ t.created_at | date:'dd/MM/yyyy à HH:mm' }}</td>
+            <td><span class="status-badge success">Succès</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

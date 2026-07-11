@@ -1,0 +1,59 @@
+<div class="depot-container">
+  <div class="form-card-modern centered">
+    <div class="form-card-header">
+      <h2>Effectuer un dépôt</h2>
+      <p>Créditez le compte d'un client</p>
+    </div>
+    
+    <form (ngSubmit)="depotSubmit.emit()" class="form-modern">
+      <!-- Nom du client -->
+      <div class="form-group-modern">
+        <label for="depotSender">Nom du client</label>
+        <input
+          id="depotSender"
+          type="text"
+          class="form-input-modern"
+          [(ngModel)]="depot.sender"
+          name="sender"
+          placeholder="Nom complet"
+          required>
+      </div>
+
+      <!-- Flow ID du client -->
+      <div class="form-group-modern">
+        <label for="depotReceiver">Flow ID du client</label>
+        <input
+          id="depotReceiver"
+          type="text"
+          class="form-input-modern"
+          [(ngModel)]="depot.receiver"
+          name="receiver"
+          placeholder="ID du client"
+          required>
+      </div>
+
+      <!-- Montant -->
+      <div class="form-group-modern">
+        <label for="depotMontant">Montant (FCFA)</label>
+        <input
+          id="depotMontant"
+          type="number"
+          class="form-input-modern"
+          [(ngModel)]="depot.montant"
+          name="montant"
+          placeholder="0"
+          required
+          min="1">
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit" class="btn-success-modern">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1v22"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        Valider le dépôt
+      </button>
+    </form>
+  </div>
+</div>

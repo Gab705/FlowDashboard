@@ -1,0 +1,190 @@
+.transactions-container {
+  width: 100%;
+}
+
+.table-card-modern {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.table-header-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.table-header-modern h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-chip {
+  padding: 4px 14px;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  color: #475569;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.filter-chip:hover {
+  background: #f1f5f9;
+}
+
+.filter-chip.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.table-responsive-modern {
+  overflow-x: auto;
+}
+
+.data-table-modern {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table-modern thead th {
+  padding: 12px 20px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+  background: #f1f5f9;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.data-table-modern tbody td {
+  padding: 12px 20px;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.data-table-modern tbody tr {
+  transition: background 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.data-table-modern tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.transaction-id {
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 12px;
+}
+
+.montant {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.status-badge {
+  padding: 3px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-badge.success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.type-badge {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.type-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.type-badge.depot {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.type-badge.depot svg {
+  stroke: #1e40af;
+}
+
+.type-badge.retrait {
+  background: #fef3c7;
+  color: #b45309;
+}
+.type-badge.retrait svg {
+  stroke: #b45309;
+}
+
+.btn-outline-modern {
+  padding: 8px 16px;
+  background: transparent;
+  color: #475569;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 13px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-outline-modern:hover {
+  background: #f1f5f9;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .table-header-modern {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .table-actions {
+    flex-wrap: wrap;
+  }
+
+  .data-table-modern thead th,
+  .data-table-modern tbody td {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

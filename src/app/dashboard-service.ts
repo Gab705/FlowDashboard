@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class DashboardService {
-  private apiUrl = 'http://192.168.1.11:8000/api';
+  private apiUrl = 'http://192.168.1.114:8000/api';
 
   constructor(private http: HttpClient) {}
 

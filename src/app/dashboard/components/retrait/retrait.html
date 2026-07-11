@@ -1,0 +1,60 @@
+<div class="retrait-container">
+  <div class="form-card-modern centered">
+    <div class="form-card-header">
+      <h2>Effectuer un retrait</h2>
+      <p>Débitez le compte d'un client</p>
+    </div>
+    
+    <form (ngSubmit)="retraitSubmit.emit()" class="form-modern">
+      <!-- Nom du client -->
+      <div class="form-group-modern">
+        <label for="retraitSender">Nom du client</label>
+        <input
+          id="retraitSender"
+          type="text"
+          class="form-input-modern"
+          [(ngModel)]="retrait.sender"
+          name="sender"
+          placeholder="Nom complet"
+          required>
+      </div>
+
+      <!-- Flow ID -->
+      <div class="form-group-modern">
+        <label for="retraitReceiver">Flow ID</label>
+        <input
+          id="retraitReceiver"
+          type="text"
+          class="form-input-modern"
+          [(ngModel)]="retrait.receiver"
+          name="receiver"
+          placeholder="ID du client"
+          required>
+      </div>
+
+      <!-- Montant -->
+      <div class="form-group-modern">
+        <label for="retraitMontant">Montant (FCFA)</label>
+        <input
+          id="retraitMontant"
+          type="number"
+          class="form-input-modern"
+          [(ngModel)]="retrait.montant"
+          name="montant"
+          placeholder="0"
+          required
+          min="1">
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit" class="btn-warning-modern">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1v22"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          <path d="M6 5L3 8M6 5L3 2"/>
+        </svg>
+        Valider le retrait
+      </button>
+    </form>
+  </div>
+</div>

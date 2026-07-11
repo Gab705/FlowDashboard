@@ -1,0 +1,118 @@
+<div class="users-container">
+  <div *ngIf="isLoading" class="loading-spinner">Chargement...</div>
+  <div *ngIf="errorMessage" class="error-banner">{{ errorMessage }}</div>
+
+  <div class="table-card-modern" *ngIf="!isLoading">
+    <div class="table-header-modern">
+      <h3>Utilisateurs</h3>
+      <div class="table-actions">
+        <button class="btn-outline-modern">Exporter</button>
+        <button class="btn-primary-modern small">Ajouter</button>
+      </div>
+    </div>
+    <div class="table-responsive-modern">
+      <table class="data-table-modern">
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>Contact</th>
+            <th>Solde</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>
+              <div class="user-cell">
+                <div class="user-avatar-small">{{ user.pseudo?.charAt(0) || 'U' }}</div>
+                <div>
+                  <div class="user-name-cell">{{ user.pseudo }}</div>
+                  <div class="user-email-cell">{{ user.contact }}</div>
+                </div>
+              </div>
+            </td>
+            <td>{{ user.contact }}</td>
+            <td>
+              <span [class.solde-positif]="(user.portefeuille?.solde || 0) > 0" [class.solde-zero]="(user.portefeuille?.solde || 0) === 0">
+                {{ formatSolde(user.portefeuille?.solde) }}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge" [class.active]="user.portefeuille?.status === 'actif'" [class.inactive]="user.portefeuille?.status !== 'actif'">
+                {{ user.portefeuille?.status || 'N/A' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-ghost" (click)="loadUserTransactions.emit(user)" [disabled]="isLoadingUserTx">
+                <span *ngIf="!isLoadingUserTx || selectedUser?.id !== user.id">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 3v10"/>
+                    <path d="M5 6l3-3 3 3"/>
+                    <path d="M5 10l3 3 3-3"/>
+                  </svg>
+                  Voir
+                </span>
+                <span *ngIf="isLoadingUserTx && selectedUser?.id === user.id">⏳</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="users.length === 0" class="empty-state">
+        <p>Aucun utilisateur trouvé</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Transactions -->
+  <div *ngIf="showUserTransactions && selectedUser" class="transaction-panel">
+    <div class="transaction-panel-header">
+      <div>
+        <h4>Transactions de {{ selectedUser.pseudo }}</h4>
+        <span class="transaction-count">{{ userTransactions.length }} transaction(s)</span>
+      </div>
+      <button class="btn-close-modern" (click)="closeUserTransactions.emit()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18"/>
+          <path d="M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div *ngIf="isLoadingUserTx" class="loading-spinner">Chargement...</div>
+
+    <div *ngIf="!isLoadingUserTx && userTransactions.length > 0" class="table-responsive-modern">
+      <table class="data-table-modern compact">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Sens</th>
+            <th>Montant</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let transaction of userTransactions">
+            <td>
+              <span class="type-badge" [class.depot]="transaction.type_transaction === 'depot'" [class.retrait]="transaction.type_transaction === 'retrait'" [class.transfert]="transaction.type_transaction === 'transfert'">
+                {{ transaction.type_transaction }}
+              </span>
+            </td>
+            <td>
+              <span class="sens-badge" [class.entrant]="transaction.sens === 'entrant'" [class.sortant]="transaction.sens === 'sortant'">
+                {{ transaction.sens }}
+              </span>
+            </td>
+            <td>{{ transaction.montant | number }} FCFA</td>
+            <td>{{ transaction.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="!isLoadingUserTx && userTransactions.length === 0" class="empty-state">
+      <p>Aucune transaction pour {{ selectedUser.pseudo }}</p>
+    </div>
+  </div>
+</div>
